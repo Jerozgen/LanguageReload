@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 public abstract class TranslatableContentsMixin implements ComponentContents {
     @Shadow @Final private String key;
 
-    @WrapOperation(method = "visit(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;",
+    @WrapOperation(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;",
             at = @At(value = "FIELD", target = "Lnet/minecraft/network/chat/contents/TranslatableContents;decomposedParts:Ljava/util/List;"))
     List<FormattedText> onVisit(TranslatableContents instance, Operation<List<FormattedText>> translationsGetter) {
         var overriddenTranslations = getOverriddenTranslations();
@@ -32,7 +32,7 @@ public abstract class TranslatableContentsMixin implements ComponentContents {
         return translationsGetter.call(instance);
     }
 
-    @WrapOperation(method = "visit(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;",
+    @WrapOperation(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;",
             at = @At(value = "FIELD", target = "Lnet/minecraft/network/chat/contents/TranslatableContents;decomposedParts:Ljava/util/List;"))
     List<FormattedText> onVisitStyled(TranslatableContents instance, Operation<List<FormattedText>> translationsGetter) {
         var overriddenTranslations = getOverriddenTranslations();
