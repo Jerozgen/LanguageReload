@@ -11,8 +11,8 @@ public class LanguageEntryButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
         if (this.isHovered()) {
             graphics.requestCursor(CursorTypes.POINTING_HAND);
         }

@@ -60,7 +60,7 @@ public class LanguageEntry extends LanguageList.Entry {
 
     protected Button addButton(int width, int height, WidgetSprites textures, Button.OnPress action) {
         var button = new LanguageEntryButton(width, height, textures, action);
-        button.visible = false;
+        button.setVisible(false);
         buttons.add(button);
         return button;
     }
@@ -111,7 +111,7 @@ public class LanguageEntry extends LanguageList.Entry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
         var x = this.getX();
         var y = this.getY();
         if (hovered || isFocused()) {
@@ -120,12 +120,12 @@ public class LanguageEntry extends LanguageList.Entry {
             var x2 = parentList.getHoveredSelectionRight() - 1;
             var y2 = y + this.getHeight() - 1;
             graphics.fill(x1, y1, x2, y2, (hovered || isFocused()) ? 0xA0909090 : 0x50909090);
-            buttons.forEach(button -> button.visible = false);
+            buttons.forEach(button -> button.setVisible(false));
             extractButtons((button, buttonX, buttonY) -> {
                 button.setX(buttonX);
                 button.setY(buttonY);
-                button.visible = true;
-                button.extractRenderState(graphics, mouseX, mouseY, a);
+                button.setVisible(true);
+                button.extractRenderState(graphics);
             }, x, y);
             if ((hovered || isFocused()) && isDefault()) {
                 extractDefaultLanguageTooltip(graphics, x, y);
