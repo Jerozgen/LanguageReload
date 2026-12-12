@@ -24,11 +24,16 @@ import java.util.Objects;
 public abstract class LanguageManagerMixin {
     @Shadow private Map<String, LanguageInfo> languages;
 
+    @Shadow private String currentCode;
+
     @Shadow public abstract LanguageInfo getLanguage(String code);
 
     @Redirect(method = "onResourceManagerReload", at = @At(value = "INVOKE", ordinal = 0, remap = false,
             target = "Ljava/util/List;add(Ljava/lang/Object;)Z"))
     boolean onResourceManagerReload$addFallbacks(List<String> list, Object enUsCode) {
+        // Other mods can change the language through LanguageManager directly, which leaves the config's fallbacks stale
+        Config.syncLanguage(currentCode);
+
         if (Config.getInstance().language.equals(Config.NO_LANGUAGE)) {
             return true;
         }
