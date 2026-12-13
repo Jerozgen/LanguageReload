@@ -63,6 +63,24 @@ public class Config {
         }
     }
 
+    public static void syncLanguage(String language) {
+        var config = getInstance();
+        if (!config.language.equals(language)) {
+            LanguageReload.LOGGER.info(
+                    "Game language ({}) and config language ({}) are different. Updating config",
+                    language,
+                    config.language
+            );
+            config.previousLanguage = config.language;
+            config.previousFallbacks = config.fallbacks;
+            config.language = language;
+            config.fallbacks = new LinkedList<>();
+            if (!language.equals(Language.DEFAULT))
+                config.fallbacks.add(Language.DEFAULT);
+            save();
+        }
+    }
+
     public static Config getInstance() {
         if (INSTANCE == null) load();
         return INSTANCE;
